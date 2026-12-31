@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>拆迁之王 · DEMOLITION KING</title>
+<meta name="theme-color" content="#152332"><link rel="icon" href="data:,"><link rel="stylesheet" href="ui.css">
+</head><body>
+<main id="game">
+<canvas id="scene" aria-label="三维拆迁工地"></canvas>
+<div id="edge"></div><div id="markers"></div>
+<header><div class="brand"><i data-i="logo"></i><div>拆迁<span>之王</span><small>DEMOLITION KING</small></div></div>
+<nav><button id="jobs" class="wide" data-tip="选择合同"><i data-i="map"></i><span>合同</span></button><button id="sandbox" class="wide" data-tip="自由沙盒"><i data-i="cube"></i><span>沙盒</span></button><button id="sound" aria-label="切换声音" data-tip="声音"></button><button id="restart" data-tip="重新开始" aria-label="重新开始"><i data-i="reset"></i></button><button id="help" data-tip="操作说明" aria-label="操作说明"><i data-i="help"></i></button></nav>
+</header>
+<aside id="mission"><div class="jobline"><b id="number"></b><strong id="name"></strong></div>
+<div class="progress"><label>拆除进度</label><b id="percent"></b></div><div class="track"><em></em><u></u></div>
+<div class="cash"><i data-i="coin"></i><span>剩余预算</span><strong id="funds"></strong></div><div id="special"></div></aside>
+<div class="view"><button id="xray" data-tip="承重透视  X" aria-label="承重透视"><i data-i="scan"></i></button><div class="pair"><button id="plus" aria-label="放大" data-tip="放大"><i data-i="plus"></i></button><button id="minus" aria-label="缩小" data-tip="缩小"><i data-i="minus"></i></button></div><div class="pair"><button id="left" aria-label="向左旋转 90 度" data-tip="左转 90° · Q"><i data-i="left"></i></button><button id="right" aria-label="向右旋转 90 度" data-tip="右转 90° · E"><i data-i="right"></i></button></div><button id="home" aria-label="镜头复位" data-tip="镜头复位"><i data-i="home"></i></button></div>
+<div id="toast" role="status"></div>
+<div id="combo"></div>
+<footer>
+<div id="hint"></div>
+<div id="tools"><div id="belt"></div><button id="undo" data-tip="撤回炸药" aria-label="撤回炸药"><i data-i="undo"></i></button>
+<button id="fire"><i data-i="boom"></i><span>引爆</span><b>0</b></button></div>
+</footer>
+<div id="overlay" hidden><section id="card"></section></div>
+</main>
+<script src="three.min.js"></script><script src="cannon.js"></script><script src="ui.js"></script><script src="city.js"></script><script src="landmarks.js"></script><script src="tools.js"></script><script src="game.js"></script>
+</body></html>
