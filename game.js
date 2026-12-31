@@ -120,12 +120,12 @@ function pay(i){
  if(money<tools[i][2]){toast('预算不足，换用更便宜的工具');return false}
  money-=tools[i][2];refresh();return true
 }
-function chip(b,d,p,force=1){
+function chip(b,d,p,force=1,hammer=false){
  if(!b.live)return;
  b.hp=Math.max(0,b.hp-d);
  if(b.hp<=.001)drop(b,p,force);
  else{
-  if(!b.scar&&force===2&&p!==b.p){
+  if(!b.scar&&hammer){
    const dent=new Batch();
    for(let a of [.17,1.65,3.63,4.93]){
     const x=Math.cos(a),y=Math.sin(a);
@@ -311,7 +311,7 @@ function strike(u,tool,p){
  if(!pay(tool))return;
  if(u.t){
   const dmg=tool===3?.51:tool===2?1.16:1;
-  chip(u,dmg,p,tool===2?6:2.3);rubble(p,9);
+  chip(u,dmg,p,tool===2?6:2.3,tool===3);rubble(p,9);
   if(tool===2){
    for(let q of u.links)if(q.live&&q.l===u.l&&q.p.distanceTo(machine.root.position)<5.9)chip(q,.38,p,4)
   }
